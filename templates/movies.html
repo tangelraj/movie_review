@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Movies</h1>
+<div class="row">
+  {% for m in movies %}
+    <div class="col-md-4 mb-3">
+      <div class="card h-100">
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title">{{ m.title }} {% if m.release_year %} <small class="text-muted">({{ m.release_year }})</small>{% endif %}</h5>
+          <p class="card-text">{{ m.description[:140] }}{% if m.description and m.description|length > 140 %}...{% endif %}</p>
+          <a href="{{ url_for('movie_detail', movie_id=m.id) }}" class="btn btn-primary mt-auto">Details & Reviews</a>
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

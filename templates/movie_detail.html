@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ movie.title }} {% if movie.release_year %}<small class="text-muted">({{ movie.release_year }})</small>{% endif %}</h2>
+<p>{{ movie.description }}</p>
+
+<hr>
+
+<h4>Reviews</h4>
+{% if reviews %}
+  {% for r in reviews %}
+    <div class="mb-3">
+      <div>
+        <strong>{{ r.user.username }}</strong> — <small class="text-muted">{{ r.timestamp.strftime('%Y-%m-%d %H:%M') }}</small>
+        <span class="badge bg-warning text-dark ms-2">Rating: {{ r.rating }}/5</span>
+      </div>
+      <div>{{ r.comment or "No comment" }}</div>
+    </div>
+  {% endfor %}
+{% else %}
+  <p>No reviews yet. Be the first to review!</p>
+{% endif %}
+
+<hr>
+
+<h4>Add Review</h4>
+{% if current_user.is_authenticated %}
+  <form method="post" action="{{ url_for('add_review', movie_id=movie.id) }}">
+    {{ form.hidden_tag() }}
+    <div class="mb-3">
+      {{ form.rating.label(class="form-label") }}
+      {{ form.rating(class="form-select") }}
+    </div>
+    <div class="mb-3">
+      {{ form.comment.label(class="form-label") }}
+      {{ form.comment(class="form-control", rows="4") }}
+    </div>
+    {{ form.submit(class="btn btn-success") }}
+  </form>
+{% else %}
+  <p>Please <a href="{{ url_for('login') }}?next={{ request.path }}">login</a> to add a review.</p>
+  <a class="btn btn-secondary disabled" href="#" aria-disabled="true">Add Review (login required)</a>
+{% endif %}
+
+<a class="btn btn-link mt-3" href="{{ url_for('movies') }}">Back to movies</a>
+{% endblock %}

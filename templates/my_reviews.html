@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>My Reviews</h2>
+{% if reviews %}
+  <table class="table">
+    <thead><tr><th>Movie</th><th>Rating</th><th>Comment</th><th>Date</th></tr></thead>
+    <tbody>
+      {% for r in reviews %}
+        <tr>
+          <td><a href="{{ url_for('movie_detail', movie_id=r.movie.id) }}">{{ r.movie.title }}</a></td>
+          <td>{{ r.rating }}/5</td>
+          <td>{{ r.comment or "-" }}</td>
+          <td>{{ r.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p>You haven't submitted any reviews yet. <a href="{{ url_for('movies') }}">Browse movies</a>.</p>
+{% endif %}
+{% endblock %}
